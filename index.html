@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hanzz Food</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #fff8f0, #f1e3d3);
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #6b3e26, #a47148);
+  color: white;
+  text-align: center;
+  padding: 20px 20px;
+  font-size: 30px;
+  font-weight: 250;
+  letter-spacing: 2px;
+}
+
+.hero img {
+  width: px;
+  margin-bottom: 200px;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* MENU */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.menu img:hover {
+  transform: scale(1.08);
+}
+
+/* BADGE */
+.badge {
+  background: #ff9800;
+  color: white;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  margin-left: 5px;
+}
+
+/* BUTTON */
+button {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  border: none;
+  padding: 10px 15px;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+/* CART */
+.cart-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #6b3e26;
+  color: white;
+  padding: 15px;
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+.cart-box {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 280px;
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  display: none;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.total {
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #6b3e26;
+  color: white;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>🌟𝐅𝐈𝐕𝐄 𝐒𝐓𝐀𝐑𝐒🌟</h1>
+  <p>🔥 Lagi Hits! Udah Banyak yang Coba & Ketagihan 🧋</p>
+</div>
+
+<div class="container">
+  <h2>📝 Nama Customer</h2>
+
+<div class="card">
+  <label>Nama Kamu+kelas+jurusan:</label><br><br>
+  <input type="text" id="namaCustomer" placeholder="Masukkan Disini..." 
+  style="width:100%; padding:10px; border-radius:10px; border:1px solid #ccc;">
+</div>
+
+<h2>🔥 Kenapa Harus five stars?</h2>
+
+<div class="card">
+<ul>
+<li>🥥 <b>Bahan Fresh & Berkualitas</b></li>
+<li>✨ <b>Resep Rahasia Spesial</b></li>
+<li>🧋 <b>Rasa Autentik & Bikin Nagih</b></li>
+<li>💸 <b>Harga Ramah Pelajar</b></li>
+<li>⚡ <b>Fresh & Cepat Disajikan</b></li>
+<li>🔥 <b>Udah Banyak yang Suka!</b></li>
+<li>🎯 <b>Cocok Semua Kalangan</b></li>
+</ul>
+</div>
+
+<h2>🍽️ Menu Andalan</h2>
+
+<div class="card menu">
+<img src="https://tse2.mm.bing.net/th/id/OIP.4R_hUXNZ0JpAu0CSFVqzIgAAAA?w=360&h=458&rs=1&pid=ImgDetMain&o=7&rm=3">
+<div class="menu-info">
+<b>Cendol Secret <span class="badge">Best Seller</span></b>
+<p>Minuman segar khas dengan rasa autentik</p>
+<p><b>Rp 8.000.000</b></p>
+</div>
+<button onclick="tambah('Cendol Secret',800000)">+ Tambah</button>
+</div>
+
+<div class="card menu">
+<img src="https://5.imimg.com/data5/ECOM/Default/2022/12/FM/BC/VK/13510045/screenshot2020-10-31at11-13-02pm-500x500.png">
+<div class="menu-info">
+<b>Akar Kelapa Varian Sara</b>
+<p>Cemilan gurih & renyah</p>
+<p><b>Rp 10.000.000</b></p>
+</div>
+<button onclick="tambah('Akar Kelapa',1000000)">+ Tambah</button>
+</div>
+
+</div>
+
+<div class="cart-btn" onclick="toggleCart()">
+🛒 (<span id="jumlah">0</span>)
+</div>
+
+<div class="cart-box" id="cartBox">
+<h3>Pesanan</h3>
+<ul id="list"></ul>
+<div class="total">Total: Rp <span id="total">0</span></div>
+<button onclick="checkout()">Pesan via WhatsApp</button>
+</div>
+
+<footer>
+🌟𝐅𝐈𝐕𝐄 𝐒𝐓𝐀𝐑𝐒🌟
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function tambah(nama, harga){
+  cart.push({nama, harga});
+  total += harga;
+  document.getElementById("jumlah").innerText = cart.length;
+  render();
+}
+
+function render(){
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  cart.forEach(item => {
+    let li = document.createElement("li");
+    li.innerText = item.nama + " - Rp " + item.harga;
+    list.appendChild(li);
+  });
+
+  document.getElementById("total").innerText = total;
+}
+
+function toggleCart(){
+  let box = document.getElementById("cartBox");
+  box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+function checkout(){
+  let nomor = "6281385088508";
+  let nama = document.getElementById("namaCustomer").value;
+
+  if(nama === ""){
+    alert("Isi nama dulu ya!");
+    return;
+  }
+
+  let pesan = "Halo, saya " + nama + " ingin pesan:\n\n";
+
+  cart.forEach(item => {
+    pesan += "- " + item.nama + " (Rp " + item.harga + ")\n";
+  });
+
+  pesan += "\nTotal: Rp " + total;
+
+  let url = "https://wa.me/" + nomor + "?text=" + encodeURIComponent(pesan);
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
